@@ -1,0 +1,182 @@
+{
+ "generated_at": 1798233219,
+ "source": "steam_getserverlist",
+ "count": 35,
+ "servers": [
+  {
+   "ip": "103.187.104.61",
+   "game_port": 26900,
+   "name": "BigD.com.au | All Welcome | discord.gg/BigD"
+  },
+  {
+   "ip": "120.12.183.201",
+   "game_port": 7777,
+   "name": "GT730 BOTS Battle | Fake Count 人数虚标 | AI 人机对战 |"
+  },
+  {
+   "ip": "121.118.79.31",
+   "game_port": 10027,
+   "name": "[JP]Canned Catfood Gaming Reenact"
+  },
+  {
+   "ip": "134.119.187.18",
+   "game_port": 23504,
+   "name": ">>>GIRLS UND PANZER OFFICIAL<<< JOIN DISCORD FOR EVENTS https"
+  },
+  {
+   "ip": "135.148.34.204",
+   "game_port": 10027,
+   "name": "LinuxGSM"
+  },
+  {
+   "ip": "136.243.34.217",
+   "game_port": 30002,
+   "name": "[SK] Sitzkrieg | Europe |"
+  },
+  {
+   "ip": "136.243.34.217",
+   "game_port": 30013,
+   "name": "Redland"
+  },
+  {
+   "ip": "136.243.34.217",
+   "game_port": 30019,
+   "name": "[P]artisan Event Server by Cry_Wulf"
+  },
+  {
+   "ip": "136.243.34.217",
+   "game_port": 30029,
+   "name": "Redland Test Server"
+  },
+  {
+   "ip": "136.243.53.173",
+   "game_port": 10027,
+   "name": "6th GA Event Server"
+  },
+  {
+   "ip": "136.243.53.173",
+   "game_port": 10028,
+   "name": "6th Guards Armoured Brigade | Public server - discord.gg/6thGA"
+  },
+  {
+   "ip": "136.243.53.173",
+   "game_port": 10029,
+   "name": "6th GA Training Server"
+  },
+  {
+   "ip": "148.251.22.213",
+   "game_port": 27012,
+   "name": "MainFrame Hub | EU-1 | PSRM | discord.gg/mfh"
+  },
+  {
+   "ip": "148.251.22.213",
+   "game_port": 27037,
+   "name": "MainFrame Hub | EU-2 | PSRM | PRIVATE | discord.gg/mfh"
+  },
+  {
+   "ip": "148.251.22.213",
+   "game_port": 27054,
+   "name": "MainFrame Hub | EU-3 | PSRM | PRIVATE | discord.gg/mfh"
+  },
+  {
+   "ip": "148.251.22.213",
+   "game_port": 27074,
+   "name": "MainFrame Hub | EU-6 | PRIVATE | discord.gg/mfh"
+  },
+  {
+   "ip": "15.204.158.158",
+   "game_port": 7787,
+   "name": "Tibbys Server"
+  },
+  {
+   "ip": "172.96.140.42",
+   "game_port": 22951,
+   "name": "S44 BOTS test"
+  },
+  {
+   "ip": "192.169.86.170",
+   "game_port": 10107,
+   "name": "EASY Company | New Players Welcome | discord.gg/easycompany"
+  },
+  {
+   "ip": "195.60.166.155",
+   "game_port": 27455,
+   "name": "RIBEYE WWII | EU"
+  },
+  {
+   "ip": "202.189.22.132",
+   "game_port": 7780,
+   "name": "Miku新天地一服,I9 14900K 真100人60TPS高性能服务器Q"
+  },
+  {
+   "ip": "31.70.172.99",
+   "game_port": 10047,
+   "name": "[FR 501e] ★ SERVEUR ENTRAINEMENT ★ |RP|ⓘ 501e.fr"
+  },
+  {
+   "ip": "37.77.140.194",
+   "game_port": 7778,
+   "name": "Local Server"
+  },
+  {
+   "ip": "45.45.238.193",
+   "game_port": 15027,
+   "name": "Gebatron Gaming's Proving Grounds - S44 Campus 24/7 Range"
+  },
+  {
+   "ip": "46.4.115.15",
+   "game_port": 10027,
+   "name": "Redland Collective - CHAPTER RED: BAGRATION QA PLAYTEST"
+  },
+  {
+   "ip": "5.45.108.147",
+   "game_port": 7787,
+   "name": "[3PzG] Polish Server (https://discord.gg/w2h7FVQjH)"
+  },
+  {
+   "ip": "51.38.40.62",
+   "game_port": 10027,
+   "name": "The 100th Battleground | EU Server"
+  },
+  {
+   "ip": "64.31.11.74",
+   "game_port": 15027,
+   "name": "[DJM]  練習したい人向けサーバー botｘ100　新規"
+  },
+  {
+   "ip": "65.93.158.196",
+   "game_port": 7784,
+   "name": "[FNFL] - Forces Navales Françaises Libres  - TRAINING SERVER -"
+  },
+  {
+   "ip": "66.45.238.30",
+   "game_port": 7787,
+   "name": "1.ID — 1st Infantry Division — discord.gg/1"
+  },
+  {
+   "ip": "74.50.79.2",
+   "game_port": 26067,
+   "name": "9.SS-Pz.Div. \"Hohenstaufen\" Realism Unit - discord.gg/9ss"
+  },
+  {
+   "ip": "89.163.188.62",
+   "game_port": 10027,
+   "name": "Testomat"
+  },
+  {
+   "ip": "94.130.220.235",
+   "game_port": 7778,
+   "name": "Local Server"
+  },
+  {
+   "ip": "94.130.33.169",
+   "game_port": 7788,
+   "name": "[FJR8] PSRM Event Server"
+  },
+  {
+   "ip": "94.130.33.169",
+   "game_port": 7790,
+   "name": "[FJR8] Filmstudios"
+  }
+ ]
+}

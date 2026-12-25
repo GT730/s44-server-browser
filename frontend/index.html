@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squad44 服务器浏览器</title>
+<script>
+  try {
+    var t = localStorage.getItem("s44-theme") || "auto";
+    var d = (t === "dark") || (t === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+  } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+</script>
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">S44</span>
+    <div>
+      <h1>Squad44 服务器浏览器</h1>
+      <div class="sub" id="statusLine">加载中…</div>
+    </div>
+  </div>
+  <div class="head-center">
+    <button id="totalPill" class="total-pill" title="点击查看全体在线玩家变化曲线">
+      <span class="tp-label">在线玩家</span>
+      <span class="tp-value" id="totalPlayers">-</span>
+      <span class="tp-hint">点击查看曲线</span>
+    </button>
+  </div>
+
+  <div class="head-right">
+    <button id="themeBtn" class="mini" title="切换浅色/深色模式">☾ 深色</button>
+    <a id="navHome" class="mini" href="https://www.gt730.top/" title="回到 GT730 服务导航">⌂ 导航</a>
+    <label class="chk"><input type="checkbox" id="fltNonEmpty"> <span>隐藏空服</span></label>
+    <label class="chk"><input type="checkbox" id="fltFull"> <span>隐藏满员</span></label>
+    <label class="chk"><input type="checkbox" id="fltPw"> <span>隐藏带密码</span></label>
+    <label class="chk"><input type="checkbox" id="fltOnline"> <span>只看在线</span></label>
+    <input type="search" id="q" placeholder="名称 / 地图 / IP…">
+    <button id="btnAdd" class="btn" title="添加服务器到目录">＋ 添加服务器</button>
+  </div>
+</header>
+
+<main>
+  <div id="totalCard" class="total-card" hidden>
+    <div class="total-card-head">
+      <div class="tc-title">全体在线玩家</div>
+      <div class="tc-ctrl">
+        <label class="chk">时间范围
+          <select id="tcSpan">
+            <option value="b1h" selected>最近 1 小时</option>
+            <option value="b6h">最近 6 小时</option>
+            <option value="b12h">最近 12 小时</option>
+            <option value="b1d">最近 24 小时</option>
+            <option value="b3d">最近 3 天</option>
+            <option value="b7d">最近 7 天</option>
+            <option value="b1mo">最近 1 月</option>
+          </select>
+        </label>
+        <button type="button" id="tcExportPng" class="mini" title="导出高清图片">⬇ 图</button>
+        <button type="button" id="tcExportCsv" class="mini" title="导出数据表格">⬇ 表</button>
+        <button type="button" id="tcClose" class="mini">关闭</button>
+      </div>
+    </div>
+    <div class="tc-peaks">
+      <div class="tc-peak"><span class="tpk-label">最近 1 小时峰值</span><span class="tpk-value" id="tcPeakH">-</span></div>
+      <div class="tc-peak"><span class="tpk-label">最近 3 天峰值</span><span class="tpk-value" id="tcPeak3d">-</span></div>
+      <div class="tc-peak"><span class="tpk-label">最近 1 月峰值</span><span class="tpk-value" id="tcPeak1mo">-</span></div>
+    </div>
+    <div class="tc-msg" id="tcMsg"></div>
+    <div class="tc-chart"><canvas id="totalChartCanvas"></canvas></div>
+  </div>
+
+
+
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th class="c-sort" data-key="name">服务器名称</th>
+        <th class="c-sort" data-key="map">地图</th>
+        <th class="c-sort" data-key="players">人数</th>
+        <th class="c-sort" data-key="ping">延迟</th>
+        <th class="c-sort" data-key="country">地区</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="empty" class="empty" hidden>没有匹配的服务器</div>
+</main>
+
+<footer>
+  <div>采集每 30s · 页面每 10s 刷新 · 最近更新 <span id="lastUpd">-</span></div>
+  <div>延迟说明：游戏内延迟 + 采集服务所在机器到服务器的 UDP 往返，数值为服务端视角测量，且与真实网络状况有偏差。点击行可查看人数统计。</div>
+</footer>
+
+<dialog id="calDlg">
+  <form method="dialog" id="calForm">
+    <h3>自定义日期范围</h3>
+    <div class="cal-body">
+      <div class="cal-row">
+        <label>开始日期 <input type="date" id="calStart"></label>
+        <span class="cal-sep">→</span>
+        <label>结束日期 <input type="date" id="calEnd"></label>
+      </div>
+      <div class="cal-limit">范围最长 7 天，仅按日期（不含时分）</div>
+      <div id="calMsg" class="add-msg"></div>
+    </div>
+    <div class="dlg-btns">
+      <button type="button" id="calCancel">取消</button>
+      <button type="submit" class="btn">应用</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="addDlg">
+  <form method="dialog" id="addForm">
+    <h3>添加服务器到目录</h3>
+    <label>IP 地址 <input type="text" id="addIp" placeholder="例如 202.189.22.132" required></label>
+    <label>端口（游戏端口即可，自动探测查询端口）
+      <input type="number" id="addPort" placeholder="例如 7780" min="1" max="65535" required></label>
+    <div class="dlg-btns">
+      <button type="button" id="addCancel">取消</button>
+      <button type="submit" class="btn">添加</button>
+    </div>
+    <div id="addMsg" class="add-msg"></div>
+  </form>
+</dialog>
+
+
+
+
+
+<dialog id="rosterDlg">
+  <div class="rd-head">
+    <div>
+      <div class="rd-title" id="rdTitle">在服名单</div>
+      <div class="rd-sub" id="rdSub">加载中…</div>
+    </div>
+    <button type="button" class="mini" id="rdClose" title="关闭">✕</button>
+  </div>
+  <div id="rdVerify" class="rd-verify" hidden></div>
+  <div class="rd-body">
+    <div id="rdMsg" class="rd-msg"></div>
+    <div id="rdList" class="rd-list"></div>
+  </div>
+</dialog>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.min.js"></script>
+<script src="app.js?v=32"></script>
+</body>
+</html>

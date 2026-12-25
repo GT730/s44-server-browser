@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+backend/steam_key.txt
+
+# Runtime data (collector recreates these)
+backend/chart_cache/
+backend/discovery_snap/
+backend/*.db
+backend/*.db-*
+backend/*.log
+backend/*.tmp
+backend/*.bak*
+backend/__pycache__/
+frontend/**/*.map
